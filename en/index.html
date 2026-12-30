@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hailan Jin Portfolio</title>
+<meta name="description" content="A 3D gallery by Hailan Jin (Luna), a developer who turns scattered data into one screen">
+<meta property="og:title" content="Hailan Jin Portfolio">
+<meta property="og:description" content="I turn scattered data into one screen">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=Do+Hyeon&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&text=%E8%AF%9D%E4%BD%A0%E5%A5%BD%E4%B8%AD%E6%96%87&display=swap">
+<style>
+/* 전시관은 한 가지 조명만 쓴다: 밝은 테마와 어두운 테마가 같다 */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#3a2a22;color:#2a211d;font:17px/1.65 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,p,ul{margin:0;padding:0}
+h1,h2{font-family:"Do Hyeon","Gothic A1","Apple SD Gothic Neo",sans-serif;font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(36px,4.4vw,52px);line-height:1.14}
+h2{font-size:clamp(27px,2.9vw,38px);line-height:1.18}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #2a211d;outline-offset:3px}
+#grain{position:fixed;inset:0;opacity:.06;pointer-events:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#8f3a1c #2a211d;outline:none}
+section{min-height:175vh;display:flex;align-items:center;padding:0 max(4vw,16px)}
+section:first-child{min-height:100vh}section:last-child{min-height:100vh}
+.card{width:min(400px,100%);padding:26px 28px 28px;background:#efe8da;clip-path:polygon(0 0,100% 10px,calc(100% - 7px) 100%,5px calc(100% - 8px))}
+.card p{margin-top:12px}
+.card small{display:block;margin-top:4px;font-size:15px;color:#66564a}
+.card .was{color:#66564a}
+.card .now{font-weight:700;color:#8f3a1c}
+.poster{width:min(460px,100%);padding:36px 36px 40px;background:#6a1c12;color:#f4e6c8}
+.poster p{margin-top:18px}.poster b{display:block;margin-bottom:14px;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:20px}
+.btn,.txt{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.btn{padding:0 20px;background:#3a2a22;color:#fff;text-decoration:none}
+ul{margin-top:14px;font-size:15px;line-height:1.5}
+li{list-style:none;padding:8px 0;border-top:1px solid #cbbda4}
+.mail{display:inline-block;margin-top:14px;font-size:21px;font-weight:700;overflow-wrap:anywhere}
+header{position:fixed;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(4vw,16px);height:56px;background:#2a211d;color:#fff}
+header b{white-space:nowrap}
+header div{display:flex;align-items:center;gap:4px}
+#where{font-size:15px;white-space:nowrap;padding:0 6px}
+button{width:44px;height:44px;border:0;background:none;color:inherit;font-family:inherit;font-weight:700;font-size:22px;line-height:1;cursor:pointer}
+button:hover{background:#ffffff24}button:disabled{opacity:.35;cursor:default}
+header :focus-visible{outline-color:#fff;outline-offset:-3px}
+@media(max-aspect-ratio:5/4){
+ section{align-items:flex-end;padding-bottom:calc(37.5vh + 16px)}
+ section:first-child,section:last-child{padding-bottom:16px}
+ .card{padding:18px 20px 20px;width:min(600px,100%);margin:0 auto;font-size:16px;line-height:1.55}
+ .card p{margin-top:8px}.btns{margin-top:12px}
+}
+.flat #gl,.flat #grain{display:none}.flat section{min-height:0;padding-block:12px}.flat section:first-child{padding-top:80px}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="grain"></div>
+<header><b>Hailan Jin (Luna)</b><div><button id="prev" aria-label="Previous room">←</button><span id="where" aria-live="polite">Entrance</span><button id="next" aria-label="Next room">→</button></div></header>
+
+<main id="hall" tabindex="0">
+<section data-room="Entrance"><div class="card poster">
+<b>Luna’s work, on show</b>
+ <h1>I turn scattered data into one&nbsp;screen</h1>
+ <p>I’m Hailan Jin, a developer with more than five years of building business systems. Scroll down to walk into the gallery.</p>
+ <div class="btns"><a class="txt" href="../" lang="ko">한국어</a></div>
+</div></section>
+
+<section data-room="NetTill"><div class="card">
+<h2>NetTill</h2><small>A shop management app I built, shown with example data</small>
+ <p>The loose sheets are now one screen. It links sales, stock and expenses, then tells you what to do first today.</p>
+ <div class="btns"><a class="btn" href="https://healan.github.io/sales-system/en/#/home">Try the demo</a></div>
+</div></section>
+
+<section data-room="Manufacturing"><div class="card">
+<h2>Jumbled going in and lined up coming out</h2><small>Manufacturing and logistics, web developer at BI Matrix</small>
+ <p class="was">Production, sales and stock tracked separately, with ERP and MES systems that weren’t connected</p>
+ <p class="now">Automated production, sales and stock work, with status dashboards</p>
+</div></section>
+
+<section data-room="Energy"><div class="card">
+<h2>Distant chargers seen from one place</h2><small>Retail and energy, electric car charging project for a large Korean retailer</small>
+ <p class="was">Operating data spread across charging sites in many regions</p>
+ <p class="now">An operations platform and dashboard to check it all in one place</p>
+</div></section>
+
+<section data-room="Banking"><div class="card">
+<h2>Lining up the layers behind the screen</h2><small>Finance and telecoms, budget mobile service project for a Korean bank</small>
+ <p class="was">Complex service admin, split across separate screens, APIs and databases</p>
+ <p class="now">One management platform, with development led by me</p>
+</div></section>
+
+<section data-room="Search"><div class="card">
+<h2>Finding words in jumbled letters</h2><small>Search and analytics, web developer at NHN Diquest</small>
+ <p class="was">Unsorted search data</p>
+ <p class="now">Keyword extraction and analysis for marketing</p>
+</div></section>
+
+<section data-room="Languages"><div class="card">
+<h2>Three languages in and one clear answer out</h2>
+ <p>Korean and Mandarin are my native languages, and I work in English. I can read files from Korean and Chinese offices or suppliers in the original.</p>
+ <p>I keep asking until I know why the numbers differ, who uses them and when.</p>
+</div></section>
+
+<section data-room="Two weeks"><div class="card">
+<h2>Fourteen steps to your first screen</h2>
+ <ul>
+  <li><b>Days 1–3</b> I go through your files and we choose the questions to answer.</li>
+  <li><b>Days 4–7</b> I match product names and units, then join the data.</li>
+  <li><b>Days 8–11</b> I build the screen with your real data.</li>
+  <li><b>Days 12–14</b> I make your changes and show you how to use it.</li>
+ </ul>
+ <p><small>Up to 3 data sources, 1 dashboard, 2 rounds of changes</small></p>
+</div></section>
+
+<section data-room="Luna’s room"><div class="card">
+<h2>I studied layers of rock. Now I read layers of data.</h2><small>Luna’s room</small>
+ <p>I have loved space and physics since I was a child, so I took a degree in earth science. After other work I became a developer, and studied computer science while building business systems in Seoul.</p>
+ <p>I have since finished a master’s in data analytics in Dublin. I still watch space videos for fun, and I still dig until I fully understand.</p>
+</div></section>
+
+<section data-room="Contact"><div class="card">
+<h2>Which numbers do you still match by hand?</h2>
+ <a class="mail" href="mailto:healan1111@gmail.com">healan1111@gmail.com</a>
+ <ul>
+  <li>MSc Data Analytics, National College of Ireland (First Class Honours)</li>
+  <li>BSc Computer Science, Engineer Information Processing (Korean national certificate), AWS Cloud Practitioner</li>
+  <li>Python, SQL, Java, TypeScript, React, AWS</li>
+ </ul>
+ <div class="btns"><a class="txt" href="https://www.linkedin.com/in/hailan-jin">LinkedIn</a><a class="txt" href="https://github.com/healan">GitHub</a></div>
+</div></section>
+</main>
+
+<script src="shot.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),hall=$('hall'),secs=[...hall.children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x);
+
+// ---------- 방 이동 (스크롤, 버튼, 화살표 키) ----------
+const mid=s=>clamp(s.offsetTop+s.offsetHeight/2-hall.clientHeight/2,0,hall.scrollHeight-hall.clientHeight);
+let room=0;
+const go=i=>{i=clamp(i,0,secs.length-1);hall.scrollTo({top:mid(secs[i]),behavior:calm?'auto':'smooth'})};
+const place=()=>{ // 스크롤 위치를 0..9 사이 방 번호로
+  const y=hall.scrollTop;let i=0;while(i<secs.length-2&&y>=mid(secs[i+1]))i++;
+  const a=mid(secs[i]),b=mid(secs[i+1]);return i+clamp((y-a)/Math.max(1,b-a))};
+const mark=()=>{room=Math.round(place());const n=secs[room].dataset.room;if($('where').textContent!==n)$('where').textContent=n;$('prev').disabled=!room;$('next').disabled=room===secs.length-1};
+hall.addEventListener('scroll',mark,{passive:true});mark();
+$('prev').onclick=()=>go(room-1);$('next').onclick=()=>go(room+1);
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];if(d&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();go(room+d)}});
+
+const flat=()=>document.body.classList.add('flat');
+const start=()=>{
+const T=THREE,C={teal:'#3a2a22',white:'#e6dcc6',coral:'#dc9230',night:'#1c1715',ink:'#2a211d',paper:'#efe8da',mid:'#8f3a1c'};
+const R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});
+R.autoClear=false;R.setClearColor(C.night);
+const scene=new T.Scene(),world=new T.Group(),cam=new T.PerspectiveCamera(50,1,.1,220);scene.add(world);
+scene.fog=new T.Fog(C.night,45,170);
+scene.add(new T.HemisphereLight('#ffffff','#a06a4a',1.6));
+const sun=new T.DirectionalLight('#ffe8c0',2.4);sun.position.set(-6,9,8);scene.add(sun);
+
+// ---------- 도우미 ----------
+const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+const std=(color,o={})=>new T.MeshStandardMaterial({color,roughness:.7,...o}),basic=(color,o={})=>new T.MeshBasicMaterial({color,...o});
+const M={paper:std(C.paper),teal:std(C.mid),ink:std(C.ink),coral:std(C.coral),grey:std('#8b949a'),blue:std('#8fa5d6'),green:std('#1c4434'),wine:std('#6a1c12')};
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
+const box=(p,w,h,d,m,x,y,z)=>add(p,new T.BoxGeometry(w,h,d),m,x,y,z);
+const face=(p,w,h,t,x,y,z,o={})=>add(p,new T.PlaneGeometry(w,h),basic('#fff',{map:t,...o}),x,y,z);
+const shadowTex=tex(128,128,(c)=>{const g=c.createRadialGradient(64,64,8,64,64,64);g.addColorStop(0,'rgba(20,6,2,.6)');g.addColorStop(1,'rgba(20,6,2,0)');c.fillStyle=g;c.fillRect(0,0,128,128)});
+const shadow=(p,w,d,x=0,z=0)=>{const s=face(p,w,d,shadowTex,x,.02,z,{transparent:true,depthWrite:false});s.rotation.x=-Math.PI/2};
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
+
+// ---------- 건물: 유화처럼 칠한 방 일곱 개 ----------
+const grain=(c,w,h,n=w*h/70)=>{for(let i=0;i<n;i++){c.fillStyle=rnd()<.5?'rgba(20,8,2,.07)':'rgba(255,240,205,.07)';const k=rnd()<.5;c.fillRect(rnd()*w,rnd()*h,k?1.5:5+rnd()*9,k?5+rnd()*9:1.5)}};
+const P={umber:'#3d2c24',ochre:'#cd862a',grey:'#8d979f',wine:'#7a2416',straw:'#dcae4c',night:'#231c1a',char:'#2d2420'},cv={};
+const paint=(k,star)=>{const c=document.createElement('canvas'),w=c.width=1024,h=c.height=512,x=c.getContext('2d');x.fillStyle=P[k];x.fillRect(0,0,w,h);
+  let g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(255,225,160,.2)');g.addColorStop(.5,'rgba(255,225,160,0)');g.addColorStop(1,'rgba(25,6,0,.38)');x.fillStyle=g;x.fillRect(0,0,w,h);
+  if(star){for(let i=0;i<130;i++){x.fillStyle=`rgba(244,230,200,${.25+rnd()*.65})`;x.beginPath();x.ellipse(rnd()*w,rnd()*h*.82,.5+rnd()**4*1.4,.8+rnd()**4*2,0,0,7);x.fill()}
+   x.strokeStyle='rgba(244,230,200,.4)';x.lineWidth=1.2;for(const l of[[[90,160],[160,110],[230,135],[290,85],[370,105],[395,170],[310,185],[290,85]],[[560,240],[620,190],[690,215],[740,150]],[[800,110],[870,160],[950,120]]]){x.beginPath();l.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke();x.fillStyle='#f4e6c8';l.forEach(q=>{x.beginPath();x.ellipse(...q,2.4,3.6,0,0,7);x.fill()})}}
+  else if(k!=='char'){g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#c3c8ca');g.addColorStop(1,'#929ca4');x.fillStyle=g;x.fillRect(0,0,w,h*.115)} // 천장 아래 회색 띠
+  grain(x,w,h);return c};
+const W=(k,l)=>{const t=new T.CanvasTexture(cv[k]??=paint(k,k==='night'));t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/l,1/7);t.anisotropy=8;return basic('#fff',{map:t})};
+const rect=(w,h,hole)=>{const s=new T.Shape([[0,0],[w,0],[w,h],[0,h]].map(a=>new T.Vector2(...a)));if(hole){const a=(w-5)/2;s.holes.push(new T.Path([[a,0],[a,5.2],[a+5,5.2],[a+5,0]].map(q=>new T.Vector2(...q))))}return new T.ShapeGeometry(s)};
+// 방: 시작, 끝, 벽, 바닥, 문이 달린 쪽(걸어가는 길의 반대편)
+const rooms=[[24,-4,'umber','#6a1c12',1],[-4,-20,'ochre','#6a1c12',-1],[-20,-48,'grey','#74281a',1],[-48,-64,'wine','#3d2a21',-1],[-64,-80,'straw','#6a1c12',1],[-80,-98,'night','#431811',-1]],H=7;
+const floorT=(color,l)=>tex(512,Math.min(1024,Math.round(36*l)),(c,w,h)=>{c.fillStyle=color;c.fillRect(0,0,w,h);let g=c.createLinearGradient(0,h,w,0);g.addColorStop(0,'rgba(210,90,30,.22)');g.addColorStop(1,'rgba(15,2,0,.35)');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let y=-h*.1;y<h;y+=h*.42){c.fillStyle='rgba(12,2,0,.3)';c.beginPath();c.moveTo(0,y);c.lineTo(w,y+h*.24);c.lineTo(w,y+h*.4);c.lineTo(w*.28,y+h*.3);c.lineTo(0,y+h*.33);c.fill()}grain(c,w,h)});
+const floor=(w,l,color,z)=>{const f=add(world,new T.PlaneGeometry(w,l),basic('#fff',{map:floorT(color,l)}),0,0,z);f.rotation.x=-Math.PI/2};
+const ceil=tex(512,512,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#b4bbbf');g.addColorStop(1,'#66727c');c.fillStyle=g;c.fillRect(0,0,w,h);grain(c,w,h)});
+const leafT=tex(256,540,(c,w,h)=>{const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#c2c4c1');g.addColorStop(1,'#858b90');c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle='#3c4d78';c.lineWidth=5;c.strokeRect(34,40,w-68,h-80);grain(c,w,h)});
+rooms.forEach(([a,b,k,fl,side],i)=>{const L=a-b,z=(a+b)/2;
+  const l=add(world,rect(L,H),W(k,L),-7,0,a);l.rotation.y=Math.PI/2;
+  const r=add(world,rect(L,H),W(k,L),7,0,b);r.rotation.y=-Math.PI/2;
+  const c=add(world,new T.PlaneGeometry(14,L),k==='night'?basic('#1a1413'):basic('#fff',{map:ceil}),0,H,z);c.rotation.x=Math.PI/2;
+  add(world,rect(14,H,1),W(i%2||i===4?k:'char',14),-7,0,b+.3);
+  const next=rooms[i+1];
+  const back=add(world,next?rect(14,H,1):rect(40,26,1),next?W(next[2],14):basic(C.night),next?7:20,0,b-.3);back.rotation.y=Math.PI;
+  for(const x of[-2.5,2.5])box(world,.05,5.2,.62,M.grey,x,2.6,b);
+  box(world,5,.05,.62,M.grey,0,5.2,b);
+  const d=new T.Group();d.position.set(side*2.46,0,b-.34);d.rotation.y=-side*1.28;world.add(d); // 반쯤 열린 문
+  box(d,2.3,5,.07,M.grey,-side*1.15,2.52,0);for(const q of[1,-1]){const m=face(d,2.3,5,leafT,-side*1.15,2.52,q*.04);if(q<0)m.rotation.y=Math.PI}
+  floor(14,L,fl,z)});
+floor(60,60,'#33130d',-128);
+
+// ---------- 램프와 삼각형 빛 ----------
+const beamT=tex(512,512,(c,w,h)=>{c.beginPath();c.moveTo(w/2,4);c.lineTo(w,h);c.lineTo(0,h);c.fill();c.globalCompositeOperation='source-atop';const g=c.createLinearGradient(0,0,w*.3,h);g.addColorStop(0,'#fbe9a6');g.addColorStop(1,'#e3b953');c.fillStyle=g;c.fillRect(0,0,w,h);grain(c,w,h)});
+const lamp=(side,z,half,top,op=1)=>{const m=face(world,half*2,top,beamT,side*6.955,top/2,z,{transparent:true,opacity:op});m.rotation.y=-side*Math.PI/2;
+  const x=side*6.55;add(world,new T.CylinderGeometry(.018,.018,H-top,6),M.ink,x,(H+top)/2,z);add(world,new T.ConeGeometry(.36,.36,5),std('#1c4434',{flatShading:true}),x,top+.02,z)};
+{add(world,new T.PlaneGeometry(4.2,5.5),basic('#fff',{map:beamT,transparent:true}),4.75,2.75,-3.66);add(world,new T.CylinderGeometry(.018,.018,1.5,6),M.ink,4.75,6.25,-3.2);add(world,new T.ConeGeometry(.36,.36,5),std('#1c4434',{flatShading:true}),4.75,5.52,-3.2)}
+lamp(1,-12,5.4,6.1);lamp(-1,-25.5,3.6,5.5);lamp(1,-31.5,3.3,5.7);lamp(-1,-37.5,3.1,5.7);lamp(1,-43.5,3.3,5.5);lamp(1,-56,5,6.3,.92);lamp(-1,-72,4.6,5.9);
+
+// ---------- 문 앞에 선 루나 ----------
+{const g=new T.Group();g.position.set(1.35,0,-2.7);g.scale.setScalar(1.42);g.rotation.y=.16;world.add(g);shadow(g,1.5,1.2);const f=(c)=>std(c,{flatShading:true,roughness:1});
+ for(const x of[-.1,.1])box(g,.1,.5,.12,M.ink,x,.25,0);
+ const coat=add(g,new T.CylinderGeometry(.17,.43,1.05,5),f('#8d99a8'),0,.92,0);coat.rotation.y=.5;
+ for(const x of[-1,1]){const a=add(g,new T.CylinderGeometry(.06,.085,.66,5),f('#7a8797'),x*.27,1.1,-.02);a.rotation.z=x*.27}
+ add(g,new T.CylinderGeometry(.14,.18,.13,6),f('#dc9230'),0,1.5,0);
+ add(g,new T.SphereGeometry(.14,16,12),std('#e3b48c'),0,1.68,-.03);
+ const hair=add(g,new T.CylinderGeometry(.16,.205,.32,7),f('#2a211d'),0,1.68,.03);hair.rotation.y=.3;add(g,new T.SphereGeometry(.165,7,5,0,6.3,0,1.6),f('#2a211d'),0,1.83,.03)}
+
+// ---------- 흩어진 시트가 NetTill 화면이 된다 ----------
+const NX=20,NY=12,N=NX*NY,SW=6.6,SH=SW*713/1052,SZ=-12,SY=2.95;
+box(world,.14,SH+.24,SW+.24,M.ink,6.86,SY,SZ);
+const paper=tex(256,340,(c,w,h)=>{c.fillStyle='#f3ecdd';c.fillRect(0,0,w,h);c.fillStyle='#8f3a1c';c.fillRect(0,0,w,36);c.strokeStyle='#c9bda6';c.lineWidth=2;
+  for(let y=36;y<h;y+=30){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}for(const x of[92,150,204]){c.beginPath();c.moveTo(x,36);c.lineTo(x,h);c.stroke()}
+  for(let y=48;y<h-10;y+=30)for(const x of[10,102,160,212]){c.fillStyle=rnd()<.09?'#dc9230':'#5b4a3e';c.fillRect(x,y,14+rnd()*(x===10?55:22),9)}});
+const shot=new T.TextureLoader().load(window.SHOT||'');shot.colorSpace=T.SRGBColorSpace;shot.anisotropy=8;
+const tileG=new T.PlaneGeometry(1,1),off=new Float32Array(N*2),mixA=new T.InstancedBufferAttribute(new Float32Array(N),1);
+for(let i=0;i<N;i++){off[i*2]=i%NX;off[i*2+1]=i/NX|0}
+tileG.setAttribute('aOff',new T.InstancedBufferAttribute(off,2));tileG.setAttribute('aMix',mixA);
+const tiles=new T.InstancedMesh(tileG,new T.ShaderMaterial({side:T.DoubleSide,uniforms:{a:{value:paper},b:{value:shot}},
+ vertexShader:`attribute vec2 aOff;attribute float aMix;varying vec2 vUv;varying vec2 vO;varying float vM;varying float vL;
+ void main(){vUv=uv;vO=aOff;vM=aMix;vec3 n=normalize(mat3(instanceMatrix)*vec3(0.,0.,1.));vL=.68+.32*abs(dot(n,normalize(vec3(-.4,.6,.7))));gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D a;uniform sampler2D b;varying vec2 vUv;varying vec2 vO;varying float vM;varying float vL;
+ void main(){vec3 s=texture2D(a,vUv).rgb*vL;vec3 n=texture2D(b,(vUv+vO)/vec2(${NX}.,${NY}.)).rgb;gl_FragColor=vec4(mix(s,n,vM),1.);
+ #include <colorspace_fragment>
+ }`}),N);
+tiles.frustumCulled=false;world.add(tiles);
+const ups=new T.Vector3(0,1,0),endQ=new T.Quaternion().setFromAxisAngle(ups,-Math.PI/2);
+const bits=Array.from({length:N},(_,i)=>({a:new T.Vector3((rnd()*2-1)*6.2,.7+rnd()*5.6,8-rnd()*11.4),b:new T.Vector3(6.74,SY+((i/NX|0)+.5-NY/2)*SH/NY,SZ+(i%NX+.5-NX/2)*SW/NX),
+  c:new T.Vector3((rnd()*2-1)*1.4,1.6+rnd()*2.4,-6),ax:new T.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize(),w:rnd()*6.28,v:.12+rnd()*.25,d:rnd()}));
+bits.forEach((s,i)=>{const a=s.a;if(i%2){s.f=new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,0,rnd()*6.28));a.y=.03+i*.0004;a.z=9-rnd()*12;if(Math.abs(a.x)<.9)a.x+=a.x<0?-1.2:1.2}else{a.z=5-rnd()*8;if(a.x>-1.8&&a.y<4.6)a.y=4.7+rnd()*1.7}});
+const mt=new T.Matrix4(),q=new T.Quaternion(),v=new T.Vector3(),sc=new T.Vector3();
+const bez=(o,a,c,b,t)=>{const u=1-t;return o.set(0,0,0).addScaledVector(a,u*u).addScaledVector(c,2*u*t).addScaledVector(b,t*t)};
+const flySheets=(p,t)=>{bits.forEach((s,i)=>{const k=ease(clamp((p-.12-.38*s.d)/.46));
+  bez(v,s.a,s.c,s.b,k);if(!s.f)v.y+=Math.sin(t*s.v*3+s.w)*.18*(1-k);
+  (s.f?q.copy(s.f):q.setFromAxisAngle(s.ax,s.w+t*s.v)).slerp(endQ,ease(clamp(k*1.15)));
+  sc.set(.62+(SW/NX-.62)*k,.82+(SH/NY-.82)*k,1);tiles.setMatrixAt(i,mt.compose(v,q,sc));mixA.array[i]=clamp((k-.8)/.18)});
+  tiles.instanceMatrix.needsUpdate=true;mixA.needsUpdate=true};
+
+// ---------- 작품 네 점 ----------
+let p=0;const anim=[],piece=(x,z,w=3.8,d=2,m=M.ink)=>{const g=new T.Group();g.position.set(x,0,z);g.rotation.y=x<0?Math.PI/2:-Math.PI/2;world.add(g);box(g,w,.3,d,m,0,.15,0);shadow(g,w*1.5,d*1.9);return g};
+const label=(w,h,draw)=>tex(w,h,draw),F='"Gothic A1","Apple SD Gothic Neo",sans-serif';
+{ // 제조·물류: 컨베이어
+ const g=piece(-3.9,-25.5,4.6,1.8);box(g,4.3,.16,.95,M.ink,0,1.15,0);
+ for(const x of[-1.8,1.8])for(const z of[-.35,.35])box(g,.1,.85,.1,M.grey,x,.7,z);
+ for(const x of[-2.15,2.15]){const r=add(g,new T.CylinderGeometry(.11,.11,1,20),M.grey,x,1.15,0);r.rotation.x=Math.PI/2}
+ for(const z of[-.62,.62])box(g,.34,1.75,.14,M.teal,0,1.95,z);box(g,.5,.34,1.4,M.teal,0,2.9,0);
+ const cs=Array.from({length:7},(_,i)=>({m:box(g,1,1,1,M.paper,0,0,0),r:[rnd()*.7-.35,rnd()*2,rnd()*.7-.35],s:.32+rnd()*.3}));
+ anim.push(t=>cs.forEach((c,i)=>{const f=(t*.06+i/7)%1,x=-2.05+f*4.1,k=ease(clamp((x+.15)/.3)),s=c.s+(.46-c.s)*k;c.m.position.set(x,1.23+s/2+.09*(1-k),0);c.m.scale.setScalar(s*Math.min(1,f*18,(1-f)*18)+.001);c.m.rotation.set(c.r[0]*(1-k),c.r[1]*(1-k),c.r[2]*(1-k));c.m.material=k>.5?M.blue:M.paper}))}
+{ // 유통·에너지: 충전소에서 한 화면으로
+ const g=piece(3.9,-31.5,4,3.2);const d=add(g,new T.CylinderGeometry(1.75,1.75,.12,64),M.teal,0,.75,0);add(g,new T.CylinderGeometry(.5,.7,.5,32),M.paper,0,.5,0);
+ box(g,1.9,1.15,.1,M.ink,0,3.05,0);
+ face(g,1.76,1.01,label(512,294,(c,w,h)=>{c.fillStyle='#f3ecdd';c.fillRect(0,0,w,h);c.fillStyle='#2a211d';c.font='700 34px '+F;c.fillText('Charging status',26,54);[.5,.8,.35,.95,.6,.75,.45].forEach((b,i)=>{c.fillStyle=i===3?'#dc9230':'#8f3a1c';c.fillRect(28+i*66,h-24-b*180,44,b*180)})}),0,3.05,.06);
+ const ends=[];for(let i=0;i<9;i++){const a=i/9*6.283+.35,r=i%2?1.4:.95,x=Math.cos(a)*r,z=Math.sin(a)*r;
+  box(g,.2,.62,.16,M.paper,x,1.12,z);box(g,.13,.17,.02,M.coral,x,1.28,z+.09);
+  const cv=new T.QuadraticBezierCurve3(new T.Vector3(x,1.45,z),new T.Vector3(x*.9,2.35,z*.9),new T.Vector3(x*.35,2.48,0));add(g,new T.TubeGeometry(cv,24,.012,6),M.paper);ends.push([cv,add(g,new T.SphereGeometry(.05,12,10),M.ink)])}
+ anim.push(t=>ends.forEach(([c,m],i)=>c.getPoint((t*.28+i*.37)%1,m.position)))}
+{ // 금융·통신: 화면, API, 데이터베이스가 겹쳐진 전화기
+ const g=piece(-3.9,-37.5,3.4,2.2),in_=new T.Group();in_.position.y=2.05;in_.rotation.set(-.06,-.62,0);g.add(in_);
+ const rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return new T.ExtrudeGeometry(s,{depth:.09,bevelEnabled:false,curveSegments:8})};
+ const G=rr(1.45,2.75,.2),art=[
+  ['Database','#3a2a22','#fff',(c)=>{c.strokeStyle='#fff';c.lineWidth=7;for(let i=0;i<3;i++){c.beginPath();c.ellipse(150,250+i*90,85,28,0,0,7);c.stroke()}c.beginPath();c.moveTo(65,250);c.lineTo(65,430);c.moveTo(235,250);c.lineTo(235,430);c.stroke()}],
+  ['API','#e6dcc6','#2a211d',(c)=>{c.strokeStyle='#8f3a1c';c.lineWidth=7;const n=[[70,250],[230,230],[150,340],[70,440],[230,450]];n.forEach(a=>{c.beginPath();c.moveTo(150,340);c.lineTo(...a);c.stroke()});n.forEach(a=>{c.fillStyle='#dc9230';c.beginPath();c.arc(...a,22,0,7);c.fill()})}],
+  ['Screen','#fff','#2a211d',(c)=>{c.fillStyle='#8f3a1c';c.fillRect(28,170,244,110);c.fillStyle='#d6cbb6';for(let i=0;i<4;i++)c.fillRect(28,302+i*58,244,42);c.fillStyle='#dc9230';c.fillRect(196,312,64,22)}]];
+ const ls=art.map(([n,bg,fg,dr],i)=>{const l=new T.Group();in_.add(l);add(l,G,[M.teal,M.grey,M.ink][i]);
+  face(l,1.27,2.54,label(300,600,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;c.font='700 40px '+F;c.fillText(n,28,96);dr(c)}),0,0,.095);return l});
+ anim.push(t=>{const s=.5+.38*Math.sin(t*.55);ls.forEach((l,i)=>l.position.z=(i-1)*s)})}
+{ // 검색·분석: 렌즈를 지나면 글자가 바로 선다
+ const g=piece(3.9,-43.5,4,1.4);const ch=[...'DATAWORD'],GX=12,GY=8,sets=ch.map((k,j)=>{const im=new T.InstancedMesh(new T.PlaneGeometry(.26,.26),basic('#fff',{side:T.DoubleSide,map:label(96,96,(c)=>{c.fillStyle='#f3ecdd';c.fillRect(0,0,96,96);c.fillStyle='#2a211d';c.font='800 62px '+F;c.textAlign='center';c.fillText(k,48,70)})}),GX*2);im.frustumCulled=false;g.add(im);return im});
+ const cells=Array.from({length:GX*GY},(_,i)=>({x:(i%GX-5.5)*.31,y:.95+(i/GX|0)*.31,a:rnd()*5-2.5,b:rnd()*2-1,j:i%8})),cnt=Array(8).fill(0);cells.forEach(c=>{c.n=cnt[c.j]++});sets.forEach((s,j)=>s.count=cnt[j]);
+ const lens=new T.Group();g.add(lens);add(lens,new T.TorusGeometry(.72,.075,16,64),M.ink);add(lens,new T.CircleGeometry(.7,48),basic('#ffffff',{transparent:true,opacity:.12,depthWrite:false}));const h=add(lens,new T.CylinderGeometry(.075,.095,1.05,16),M.teal,.88,-.88,0);h.rotation.z=Math.PI/4;
+ const e=new T.Euler();anim.push(t=>{const lx=Math.sin(t*.33)*.85-.2,ly=2.05+Math.sin(t*.5)*.32;lens.position.set(lx,ly,.42);
+  cells.forEach(c=>{const k=ease(clamp((.95-Math.hypot(c.x-lx,c.y-ly))/.35));v.set(c.x,c.y,.12*k);q.setFromEuler(e.set(c.b*.5*(1-k),c.b*.9*(1-k),c.a*(1-k)));sc.setScalar(.72+.42*k);sets[c.j].setMatrixAt(c.n,mt.compose(v,q,sc))});sets.forEach(s=>s.instanceMatrix.needsUpdate=true)})}
+
+// ---------- 세 언어: 늘어뜨린 천 ----------
+[['말','안녕하세요','Korean','#efe8da','#2a211d'],['话','你好','Mandarin','#dc9230','#2a211d'],['Say','Hello','English','#2a211d','#efe8da']].forEach(([a,b,n,bg,fg],i)=>{
+ const f='"Gothic A1","Noto Sans SC","Apple SD Gothic Neo","PingFang SC",sans-serif',t=label(512,1400,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;c.textAlign='center';c.font=`800 ${a.length>1?230:400}px ${f}`;c.fillText(a,w/2,620);c.font='700 74px '+f;c.fillText(b,w/2,1130);c.font='500 44px '+f;c.fillText(n,w/2,1220)});
+ const g=new T.PlaneGeometry(1.75,4.8,8,24),m=add(world,g,basic('#fff',{map:t,side:T.DoubleSide}),4.6,3.55,-56+(i-1)*2.05);m.rotation.y=-Math.PI/2;
+ box(world,.05,.05,1.9,M.paper,4.6,5.97,-56+(i-1)*2.05);
+ for(const d of[-.7,.7])box(world,.015,1.05,.015,M.paper,4.6,6.5,-56+(i-1)*2.05+d);
+ const s=new T.Group();s.position.set(4.6,0,-56+(i-1)*2.05);world.add(s);shadow(s,1.2,2.3);
+ const P=g.attributes.position;anim.push(t=>{for(let j=0;j<P.count;j++){const k=(2.4-P.getY(j))/4.8;P.setZ(j,Math.sin(t*.9+k*3.4+i*1.7+P.getX(j)*.8)*.16*k)}P.needsUpdate=true})});
+
+// ---------- 2주: 열네 계단 ----------
+{const g=new T.Group();g.position.set(-4,0,-72);g.rotation.y=Math.PI/2;world.add(g);shadow(g,8.4,3.4);
+ const S=.37,hs=i=>.24+i*.19,mats=[M.grey,std('#8fa5d6'),M.teal,M.coral],ph=[3,7,11,14];let k=0;
+ for(let i=0;i<14;i++){if(i>=ph[k])k++;box(g,S,hs(i),1.5,mats[k],(i-6.5)*S,hs(i)/2,0)}
+ [['Days 1–3',1,3],['Days 4–7',4.5,7],['Days 8–11',8.5,11],['Days 12–14',12,14]].forEach(([n,c,e])=>face(g,1.3,.4,label(260,80,(x)=>{x.fillStyle='#2a211d';x.font='700 42px '+F;x.textAlign='center';x.fillText(n,130,56)}),(c-6.5)*S-(e===14?.1:0),hs(e-1)+.62,-.6,{transparent:true}));
+ const ball=add(g,new T.SphereGeometry(.2,32,24),std('#f4f1e8'));
+ anim.push(t=>{const f=(t*.85)%17,i=Math.min(13,f|0),u=i===13?0:f%1,n=Math.min(13,i+1),y=hs(i)+(hs(n)-hs(i))*ease(u);ball.position.set((i+u-6.5)*S,y+.2+Math.sin(u*Math.PI)*.24,.3)})}
+
+// ---------- 루나의 방: 지나온 시간이 지층이 된다 ----------
+{const g=piece(3.9,-89,5.2,2.8,M.grey),wave=(i,x)=>.3+i*.66+(i?Math.sin(x*1.15+i*1.9)*.1+Math.sin(x*2.7+i)*.035:0),X=2.3,D=2.1,parts=[];
+ [['Earth science','#7a2416','#f4e6c8'],['Development','#dc9230','#2a211d'],['Computer science','#efe6d6','#2a211d'],['Data analytics','#8fa5d6','#2a211d']].forEach(([n,col,fg],i)=>{
+  const l=new T.Group();g.add(l);parts.push(l);const s=new T.Shape(),K=40;
+  for(let j=0;j<=K;j++){const x=-X+j/K*2*X;j?s.lineTo(x,wave(i,x)):s.moveTo(x,wave(i,x))}for(let j=K;j>=0;j--){const x=-X+j/K*2*X;s.lineTo(x,wave(i+1,x))}
+  add(l,new T.ExtrudeGeometry(s,{depth:D,bevelEnabled:false}),std(col,{roughness:.95}),0,0,-D/2);
+  face(l,2.533,.4,label(760,120,c=>{c.fillStyle=fg;c.font='800 74px '+F;c.fillText(n,8,86)}),-.803,wave(i+.5,-1.1)-.0,D/2+.012,{transparent:true});
+  const y=x=>(wave(i,x)+wave(i+1,x))/2,z=D/2;
+  if(i===0){const pts=[];for(let a=0;a<=90;a++){const q=a/90*6.283*2.6,rr=.035+.215*(a/90)**1.25;pts.push(new T.Vector3(Math.cos(q)*rr,Math.sin(q)*rr,0))} // 암모나이트
+   add(l,new T.TubeGeometry(new T.CatmullRomCurve3(pts),140,.036,8),std('#f3e3cf'),1.35,y(1.35),z);
+   for(const[x,q]of[[.35,.05],[.62,-.1],[1.95,.06]])add(l,new T.IcosahedronGeometry(.085,0),std('#c98a4e'),x,y(x)+q,z)}
+  if(i===1)[[0,.4,0],[.12,.62,1],[.12,.3,2],[0,.5,3]].forEach(([x,w,k])=>box(l,w,.065,.09,k%2?M.paper:M.ink,1+x+w/2,y(1.2)+.17-k*.115,z)); // 코드 네 줄
+  if(i===2)for(let a=0;a<3;a++)for(let b=0;b<8;b++)add(l,new T.SphereGeometry(.045,14,10),(a*5+b*3)%4<2?M.ink:M.teal,.75+b*.15,y(1.2)+.13-a*.13,z);
+  if(i===3)[.12,.22,.17,.3,.36].forEach((h,k)=>box(l,.13,h,.1,k===4?M.coral:M.paper,.95+k*.2,y(1.3)-.17+h/2,z))});
+ // 맨 위에서 다음을 보는 망원경
+ const top=new T.Group();g.add(top);parts.push(top);const ty=wave(4,.5),hub=new T.Vector3(.5,ty+.72,0);
+ for(let k=0;k<3;k++){const a=k*2.094+.5,e=new T.Vector3(.5+Math.cos(a)*.42,wave(4,.5+Math.cos(a)*.42),Math.sin(a)*.42);add(top,new T.TubeGeometry(new T.LineCurve3(hub,e),1,.028,8),M.paper)}
+ const tube=new T.Group();tube.position.copy(hub);top.add(tube);const cy=(a,b,h,m,y)=>add(tube,new T.CylinderGeometry(a,b,h,28),m,0,y,0);cy(.15,.13,.95,M.paper,.28);cy(.175,.175,.14,M.green,.76);cy(.075,.075,.3,M.ink,-.32);
+ // 망원경이 바라보는 작은 천체들
+ const sky=new T.Group();sky.position.set(-1.25,4.45,0);sky.scale.setScalar(.72);g.add(sky);add(sky,new T.SphereGeometry(.3,32,24),basic('#fff1d2'));
+ const orb=[[.72,.1,M.coral],[1.1,.14,M.paper],[1.5,.085,M.blue]].map(([rr,q,m],k)=>{const o=new T.Group();o.rotation.set(.38,0,.16);sky.add(o);const c=add(o,new T.TorusGeometry(rr,.008,6,90),M.paper);c.rotation.x=Math.PI/2;return[add(o,new T.SphereGeometry(q,24,18),m),rr,.5/(k+1)]});
+ anim.push(t=>{const near=ease(clamp((p-7.35)/.6));parts.forEach((l,i)=>l.position.y=(1-near)*i*.38);
+  orb.forEach(([m,rr,v],k)=>m.position.set(Math.cos(t*v+k*2.2)*rr,0,Math.sin(t*v+k*2.2)*rr));tube.rotation.set(Math.sin(t*.3)*.08,0,.62+Math.sin(t*.42)*.09)})}
+
+// ---------- 달과 궤도 ----------
+const moonT=[],mw=1024,mh=512,moonDraw=bump=>tex(mw,mh,(c)=>{const r=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(912);c.fillStyle=bump?'#888':'#ecdcb2';c.fillRect(0,0,mw,mh);
+ const blob=(x,y,s,a,b)=>{for(const o of[-mw,0,mw]){const g=c.createRadialGradient(x+o,y,0,x+o,y,s);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(x+o-s,y-s,s*2,s*2)}};
+ for(let i=0;i<26;i++)blob(r()*mw,mh*(.2+r()*.6),40+r()*90,bump?'rgba(70,70,70,.35)':'rgba(140,112,70,.42)','rgba(140,112,70,0)');
+ for(let i=0;i<700;i++){const x=r()*mw,y=mh*(.06+r()*.88),s=2+(r()**6)*20;for(const o of[-mw,0,mw]){c.beginPath();c.arc(x+o,y,s,0,7);c.fillStyle=bump?'rgba(40,40,40,.5)':'rgba(125,98,58,.28)';c.fill();c.lineWidth=Math.max(1,s*.16);c.strokeStyle=bump?'rgba(230,230,230,.35)':'rgba(255,255,250,.28)';c.stroke()}}});
+const moon=add(world,new T.SphereGeometry(4.2,96,64),new T.MeshStandardMaterial({map:moonDraw(0),bumpMap:moonDraw(1),bumpScale:2.2,roughness:1,fog:false,emissive:'#3a2414',emissiveIntensity:.5}),0,4.9,-122);
+const orbit=new T.Group();orbit.position.copy(moon.position);orbit.rotation.set(.32,0,-.2);world.add(orbit);const spin=new T.Group();orbit.add(spin);
+const ring=new T.InstancedMesh(new T.PlaneGeometry(.2,.27),basic('#fff',{map:paper,side:T.DoubleSide,fog:false}),260);ring.frustumCulled=false;spin.add(ring);
+for(let i=0;i<260;i++){const a=i/260*6.283,r=5.5+(i%3)*.36;v.set(Math.cos(a)*r,0,Math.sin(a)*r);q.setFromEuler(new T.Euler(-1.2,-a,0));sc.setScalar(1);ring.setMatrixAt(i,mt.compose(v,q,sc))}
+{const a=[];for(let i=0;i<500;i++){a.push((rnd()*2-1)*60,2+rnd()*50,-136-rnd()*40)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));world.add(new T.Points(g,new T.PointsMaterial({color:'#f4e6c8',size:.16,fog:false})))}
+anim.push(t=>{moon.rotation.y=t*.03;spin.rotation.y=-t*.06});
+
+// ---------- 관람 동선 ----------
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+const stops=[ // 볼 지점, 카메라 쪽 방향, 너비, 높이, 최대 거리
+ [V(0,2.9,1),V(0,0,1),9.5,6.4,17],[V(6.6,2.95,-12),V(-1,0,0),6.9,4.7,12.7],
+ [V(-3.9,1.75,-25.5),V(1,.06,.12),4.9,3.3,9.8],[V(3.9,1.8,-31.5),V(-1,.14,.1),4.5,4.3,9.8],
+ [V(-3.9,1.95,-37.5),V(1,.03,.1),3.7,3.8,9.8],[V(3.9,1.9,-43.5),V(-1,.02,.1),4.2,3.4,9.8],
+ [V(4.6,3.2,-56),V(-1,-.1,.05),6.1,5.6,11],[V(-4,1.9,-72),V(1,.1,-.05),6,4.2,10.4],[V(3.9,2.65,-89),V(-1,.05,.12),5.4,5.5,10.3],[V(0,4.5,-122),V(0,-.13,1),12.6,10.5,23]];
+let eyes=[];
+const size=()=>{const w=innerWidth,h=innerHeight,tall=w/h<=1.25,fov=tall?(w/h<.6?65:60):50;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=fov;
+ cam.setViewOffset(w,h,tall?0:-w*.18,tall?h*.2:-14,w,h);
+ const k=2*Math.tan(fov*Math.PI/360),fw=k*w/h*(tall?.96:.58),fh=k*(tall?.46:.84);
+ eyes=stops.map(([t,d,W,H,m])=>{const e=t.clone().addScaledVector(d.clone().normalize(),Math.min(m,Math.max(W/fw,H/fh)));e.y=clamp(e.y,1.5,6);return e})};
+let dpr=Math.min(devicePixelRatio||1,2);R.setPixelRatio(dpr);size();addEventListener('resize',size);
+let mx=0,my=0,sx=0,sy=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}});
+const eye=V(0,0,0),look=V(0,0,0),c1=V(0,0,0),c2=V(0,0,0);
+const walk=p=>{const i=Math.min(stops.length-2,p|0),f=ease(clamp((p-i-.1)/.8)),a=eyes[i],b=eyes[i+1],A=stops[i][0],B=stops[i+1][0];
+ c1.set(-(a.x+b.x)/2,1.9,(a.z+b.z)/2);c2.set(0,2.2,Math.min(A.z,B.z)-9);bez(eye,a,c1,b,f);bez(look,A,c2,B,f)};
+p=place();let last=0,slow=0,T0=0;
+const frame=now=>{const dt=Math.min(.05,(now-last)/1000||.016);last=now;if(!calm)T0+=dt;
+ const g=place();p=calm?Math.round(g):p+(g-p)*(1-Math.exp(-dt*5));
+ walk(p);sx+=(mx-sx)*dt*3;sy+=(my-sy)*dt*3;cam.position.copy(eye);cam.lookAt(look);if(!calm){cam.rotateY(-sx*.05);cam.rotateX(-sy*.03)}
+ if(p<1.6||flySheets.n===undefined){flySheets(p,T0);flySheets.n=1}else if(flySheets.n===1){flySheets(2,T0);flySheets.n=2}if(p<1.6)flySheets.n=1;
+ anim.forEach(f=>f(T0));
+ R.clear();
+ R.render(scene,cam);
+ // 느린 기기에서는 해상도를 줄인다
+ if(document.visibilityState==='visible'&&dt>.034){if(++slow>50){slow=0;if(dpr>1)R.setPixelRatio(dpr=Math.max(1,dpr-.5));}}else slow=Math.max(0,slow-1);
+ requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+};
+{const c=document.createElement('canvas');c.width=c.height=220;const x=c.getContext('2d');for(let i=0;i<9000;i++){x.fillStyle=Math.random()<.5?'#1a0a04':'#fff0cf';x.fillRect(Math.random()*220,Math.random()*220,Math.random()<.5?1:3,1)}$('grain').style.backgroundImage=`url(${c.toDataURL()})`}
+const glyphs='말안녕하세요 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789–';
+if(!window.THREE)flat();else Promise.race([Promise.all([...['500','700','800'].map(w=>document.fonts.load(w+' 40px "Gothic A1"',glyphs)),document.fonts.load('700 40px "Noto Sans SC"','话你好中文')]).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]).then(()=>{try{start()}catch(e){console.error(e);flat()}});
+}
+</script>
+</body>
+</html>
