@@ -33,3 +33,4 @@ python3 -m http.server 8000
 | `index.html` | 한국어판 / Korean version |
 | `en/index.html` | 영어판 / English version |
 | `shot.js`, `en/shot.js` | NetTill 화면 이미지 / NetTill screenshots |
+| `share.jpg`, `en/share.jpg` | 링크 미리보기 이미지 / Link preview images |
